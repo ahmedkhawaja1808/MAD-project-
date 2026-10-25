@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "DesiGrill",
+    "slug": "DesiGrill",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.png",
+    "scheme": "desigrill",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/logo.png",
+      "bundleIdentifier": "com.zainjutt.DesiGrill"
+    },
+    "android": {
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/logo.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.zainjutt.DesiGrill"
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/logo.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#208AEF",
+          "image": "./assets/logo.png",
+          "imageWidth": 120
+        }
+      ],
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "d23498d7-f81e-4b5b-b60c-0e5427ce903c"
+      }
+    }
+  }
+}
