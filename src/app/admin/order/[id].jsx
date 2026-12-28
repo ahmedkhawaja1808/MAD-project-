@@ -211,11 +211,11 @@ const OrderDetails = () => {
   // KEEP EXISTING API
   // ======================================
 
-  const updateStatus = async (orderStatus) => {
+  const updateStatus = async (orderStatus, confirmCashReceived = false) => {
     if (
       !order ||
       updating ||
-      order.orderStatus === orderStatus
+      (!confirmCashReceived && order.orderStatus === orderStatus)
     ) {
       return;
     }
@@ -235,7 +235,7 @@ const OrderDetails = () => {
 
       const response = await axios.put(
         `${url.replace(/\/+$/, "")}/${order._id}`,
-        { orderStatus },
+        confirmCashReceived ? { confirmCashReceived: true } : { orderStatus },
         {
           headers: {
             Accept: "application/json",
@@ -257,7 +257,7 @@ const OrderDetails = () => {
 
       showToast(
         "success",
-        "Order status updated successfully"
+        confirmCashReceived ? "Cash receipt confirmed" : "Order status updated successfully"
       );
     } catch (error) {
       console.log(
@@ -823,12 +823,20 @@ const OrderDetails = () => {
                     ),
                   }}
                 >
-                  {order.paymentStatus || "Pending"}
+                  {order.paymentMode === "demo" && order.demoPaymentReference ? "Demo confirmed (no money)" : order.paymentStatus || "Pending"}
                 </Text>
               </View>
             </View>
           </View>
 
+          {order.paymentMode === "demo" && order.demoPaymentReference && (
+            <Text style={{ color: COLORS.gold, marginBottom: 12 }}>Demo reference: {order.demoPaymentReference}. No real payment collected.</Text>
+          )}
+          {order.paymentMethod === "Cash On Delivery" && order.paymentStatus !== "Paid" && order.orderStatus !== "Cancelled" && (
+            <TouchableOpacity disabled={updating} onPress={() => updateStatus(null, true)} style={{ backgroundColor: COLORS.green, padding: 15, borderRadius: 12, marginBottom: 16 }}>
+              <Text style={{ color: COLORS.background, fontWeight: "bold", textAlign: "center" }}>Confirm Cash Received</Text>
+            </TouchableOpacity>
+          )}
           {/* UPDATE ORDER STATUS */}
           <View
             className="rounded-3xl border p-5"
@@ -859,7 +867,7 @@ const OrderDetails = () => {
               return (
                 <TouchableOpacity
                   key={status}
-                  disabled={updating || selected}
+                  disabled={updating || selected || (status === "Completed" && order.paymentStatus !== "Paid" && !(order.paymentMode === "demo" && order.demoPaymentReference))}
                   onPress={() => updateStatus(status)}
                   activeOpacity={0.85}
                   className="mb-3 flex-row items-center justify-between rounded-2xl border p-4"
