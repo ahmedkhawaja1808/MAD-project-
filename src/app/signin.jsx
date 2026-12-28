@@ -1,4 +1,3 @@
-
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import axios from "axios";
@@ -21,16 +20,16 @@ import Toast from "../components/Toast";
 import { useAuth } from "../context/AuthContext";
 
 const COLORS = {
-    background: "#171313",
-    surface: "#241C1A",
-    input: "#302421",
-    red: "#8B1E24",
-    redBorder: "#A93A3F",
-    gold: "#D4A853",
-    cream: "#FFF8ED",
-    muted: "#C4B9AE",
-    placeholder: "#95867B",
-    border: "#49332A",
+    background: "#100D0C",
+    surface: "#211A17",
+    input: "#2B2220",
+    red: "#E75D3F",
+    redBorder: "#F17A62",
+    gold: "#F2C14E",
+    cream: "#FFF9F2",
+    muted: "#CBBFB3",
+    placeholder: "#9F9187",
+    border: "#483830",
 };
 
 const Signin = () => {
@@ -208,28 +207,28 @@ const Signin = () => {
                         <View
                             style={{
                                 alignItems: "center",
-                                marginBottom: 30,
+                                marginBottom: 24,
                             }}
                         >
                             <View
                                 style={{
-                                    width: 118,
-                                    height: 118,
+                                    width: 92,
+                                    height: 92,
                                     alignItems: "center",
                                     justifyContent: "center",
-                                    borderRadius: 32,
+                                    borderRadius: 28,
                                     backgroundColor: COLORS.surface,
                                     borderWidth: 1,
                                     borderColor: COLORS.border,
-                                    marginBottom: 22,
+                                    marginBottom: 16,
                                 }}
                             >
                                 <Image
                                     source={logo}
                                     resizeMode="contain"
                                     style={{
-                                        width: 98,
-                                        height: 88,
+                                        width: 76,
+                                        height: 68,
                                     }}
                                 />
                             </View>
@@ -237,10 +236,10 @@ const Signin = () => {
                             <Text
                                 style={{
                                     color: COLORS.gold,
-                                    fontSize: 11,
+                                    fontSize: 10,
                                     fontWeight: "900",
                                     letterSpacing: 3,
-                                    marginBottom: 10,
+                                    marginBottom: 8,
                                 }}
                             >
                                 DESI GRILL
@@ -250,71 +249,37 @@ const Signin = () => {
                                 style={{
                                     color: COLORS.cream,
                                     fontSize: 30,
+                                    lineHeight: 36,
                                     fontWeight: "900",
                                     textAlign: "center",
                                 }}
                             >
                                 Welcome{" "}
-                                <Text style={{ color: COLORS.gold }}>
-                                    Back!
-                                </Text>
+                                <Text style={{ color: COLORS.gold }}>Back</Text>
                             </Text>
 
                             <Text
                                 style={{
-                                    marginTop: 10,
+                                    marginTop: 8,
                                     color: COLORS.muted,
                                     fontSize: 13,
-                                    lineHeight: 21,
+                                    lineHeight: 20,
                                     textAlign: "center",
                                 }}
                             >
-                                Good Bite Makes Good Mood.
+                                Sign in and get straight to the good stuff.
                             </Text>
-
-                            <View
-                                style={{
-                                    flexDirection: "row",
-                                    alignItems: "center",
-                                    marginTop: 18,
-                                    gap: 7,
-                                }}
-                            >
-                                <View
-                                    style={{
-                                        width: 22,
-                                        height: 2,
-                                        backgroundColor: COLORS.red,
-                                        borderRadius: 2,
-                                    }}
-                                />
-                                <View
-                                    style={{
-                                        width: 38,
-                                        height: 3,
-                                        backgroundColor: COLORS.gold,
-                                        borderRadius: 2,
-                                    }}
-                                />
-                                <View
-                                    style={{
-                                        width: 22,
-                                        height: 2,
-                                        backgroundColor: COLORS.red,
-                                        borderRadius: 2,
-                                    }}
-                                />
-                            </View>
                         </View>
 
                         {/* Sign-in Card */}
                         <View
                             style={{
-                                borderRadius: 25,
+                                borderRadius: 22,
                                 borderWidth: 1,
                                 borderColor: COLORS.border,
                                 backgroundColor: COLORS.surface,
-                                padding: 21,
+                                paddingHorizontal: 20,
+                                paddingVertical: 22,
                             }}
                         >
                             <Text
@@ -542,7 +507,7 @@ const Signin = () => {
                                         fontSize: 12,
                                     }}
                                 >
-                                    Don't have an account?{" "}
+                                    Don’t have an account?{" "}
                                 </Text>
 
                                 <Link

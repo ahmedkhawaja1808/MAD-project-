@@ -1,4 +1,3 @@
-
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import axios from "axios";
@@ -21,17 +20,17 @@ import Toast from "../components/Toast";
 import { useAuth } from "../context/AuthContext";
 
 const COLORS = {
-    background: "#171313",
-    surface: "#241C1A",
-    input: "#302421",
-    red: "#8B1E24",
-    redBorder: "#A93A3F",
-    gold: "#D4A853",
-    cream: "#FFF8ED",
-    muted: "#C4B9AE",
-    placeholder: "#95867B",
-    border: "#49332A",
-    success: "#8DC9A0",
+    background: "#100D0C",
+    surface: "#211A17",
+    input: "#2B2220",
+    red: "#E75D3F",
+    redBorder: "#F17A62",
+    gold: "#F2C14E",
+    cream: "#FFF9F2",
+    muted: "#CBBFB3",
+    placeholder: "#9F9187",
+    border: "#483830",
+    success: "#93D7AA",
 };
 
 const Signup = () => {
@@ -213,28 +212,28 @@ const Signup = () => {
                         <View
                             style={{
                                 alignItems: "center",
-                                marginBottom: 28,
+                                marginBottom: 22,
                             }}
                         >
                             <View
                                 style={{
-                                    width: 108,
-                                    height: 108,
+                                    width: 88,
+                                    height: 88,
                                     alignItems: "center",
                                     justifyContent: "center",
-                                    borderRadius: 29,
+                                    borderRadius: 26,
                                     backgroundColor: COLORS.surface,
                                     borderWidth: 1,
                                     borderColor: COLORS.border,
-                                    marginBottom: 18,
+                                    marginBottom: 14,
                                 }}
                             >
                                 <Image
                                     source={logo}
                                     resizeMode="contain"
                                     style={{
-                                        width: 90,
-                                        height: 82,
+                                        width: 72,
+                                        height: 64,
                                     }}
                                 />
                             </View>
@@ -242,10 +241,10 @@ const Signup = () => {
                             <Text
                                 style={{
                                     color: COLORS.gold,
-                                    fontSize: 11,
+                                    fontSize: 10,
                                     fontWeight: "900",
                                     letterSpacing: 3,
-                                    marginBottom: 9,
+                                    marginBottom: 7,
                                 }}
                             >
                                 DESI GRILL
@@ -255,68 +254,37 @@ const Signup = () => {
                                 style={{
                                     color: COLORS.cream,
                                     fontSize: 29,
+                                    lineHeight: 35,
                                     fontWeight: "900",
                                     textAlign: "center",
                                 }}
                             >
-                                Create{" "}
-                                <Text style={{ color: COLORS.gold }}>
-                                    Account
-                                </Text>
+                                Join the{" "}
+                                <Text style={{ color: COLORS.gold }}>table</Text>
                             </Text>
 
                             <Text
                                 style={{
-                                    marginTop: 9,
+                                    marginTop: 7,
                                     color: COLORS.muted,
                                     fontSize: 12,
-                                    lineHeight: 20,
+                                    lineHeight: 19,
                                     textAlign: "center",
                                 }}
                             >
-                                Join us for bold flavours and delicious bites.
+                                Create an account and start your next feast.
                             </Text>
-
-                            <View
-                                style={{
-                                    flexDirection: "row",
-                                    alignItems: "center",
-                                    marginTop: 16,
-                                    gap: 7,
-                                }}
-                            >
-                                <View
-                                    style={{
-                                        width: 22,
-                                        height: 2,
-                                        backgroundColor: COLORS.red,
-                                    }}
-                                />
-                                <View
-                                    style={{
-                                        width: 38,
-                                        height: 3,
-                                        backgroundColor: COLORS.gold,
-                                    }}
-                                />
-                                <View
-                                    style={{
-                                        width: 22,
-                                        height: 2,
-                                        backgroundColor: COLORS.red,
-                                    }}
-                                />
-                            </View>
                         </View>
 
                         {/* Signup Form */}
                         <View
                             style={{
-                                borderRadius: 25,
+                                borderRadius: 22,
                                 borderWidth: 1,
                                 borderColor: COLORS.border,
                                 backgroundColor: COLORS.surface,
-                                padding: 21,
+                                paddingHorizontal: 20,
+                                paddingVertical: 22,
                             }}
                         >
                             <Text
