@@ -315,6 +315,7 @@ const OrderList = () => {
           </View>
         </View>
 
+        <Text style={{ color: COLORS.gold, marginTop: 10 }}>Payment: {item.paymentMode === "demo" && item.demoPaymentReference ? "Demo confirmed (no money)" : item.paymentStatus || "Pending"}</Text>
         {/* VIEW ORDER */}
         <View
           className="mt-4 flex-row items-center justify-between rounded-2xl px-4 py-3"
