@@ -372,7 +372,7 @@ const OrderHistory = () => {
 
                     {item.paymentStatus ? (
                         <Text style={styles.paymentStatus}>
-                            Payment: {item.paymentStatus}
+                            Payment: {item.paymentMode === "demo" && item.demoPaymentReference ? "Demo confirmed (no money)" : item.paymentStatus}
                         </Text>
                     ) : null}
                 </View>
