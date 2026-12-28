@@ -109,7 +109,7 @@ const Checkout = () => {
             if (response.data?.success) {
                 await clearCart();
 
-                showToast("Your order has been placed!", "success");
+                showToast(response.data.order?.demoPaymentReference ? `Demo recorded: ${response.data.order.demoPaymentReference}` : "Your order has been placed!", "success");
 
                 setTimeout(() => {
                     router.replace("/");
@@ -770,9 +770,14 @@ const Checkout = () => {
                                     icon: "cash-outline",
                                 },
                                 {
-                                    label: "Online",
-                                    description: "Online payment option",
-                                    icon: "card-outline",
+                                    label: "JazzCash",
+                                    description: "Demo wallet payment — no money transferred",
+                                    icon: "phone-portrait-outline",
+                                },
+                                {
+                                    label: "EasyPaisa",
+                                    description: "Demo wallet payment — no money transferred",
+                                    icon: "wallet-outline",
                                 },
                             ].map((method) => {
                                 const selected =
@@ -849,7 +854,7 @@ const Checkout = () => {
                                 );
                             })}
 
-                            {paymentMethod === "Online" && (
+                            {paymentMethod !== "Cash On Delivery" && (
                                 <View
                                     style={{
                                         flexDirection: "row",
@@ -876,8 +881,7 @@ const Checkout = () => {
                                             lineHeight: 16,
                                         }}
                                     >
-                                        Online payment processing is not
-                                        connected yet.
+                                        Demo only. No real money will be transferred.
                                     </Text>
                                 </View>
                             )}
@@ -1023,10 +1027,7 @@ const Checkout = () => {
                                         lineHeight: 16,
                                     }}
                                 >
-                                    The delivery fee is shown in this estimate.
-                                    Your existing order request sends the items,
-                                    delivery address, and payment method to the
-                                    backend.
+                                    The server verifies item prices and includes the delivery fee.
                                 </Text>
                             </View>
                         </View>
@@ -1070,7 +1071,7 @@ const Checkout = () => {
                                             fontWeight: "900",
                                         }}
                                     >
-                                        Place Order
+                                        {paymentMethod === "Cash On Delivery" ? "Place Order" : "Simulate Payment & Order"}
                                     </Text>
                                     <Ionicons
                                         name="arrow-forward"
